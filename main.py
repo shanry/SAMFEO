@@ -389,8 +389,8 @@ def samfeo(target, steps, k, t=1, check_mfe=True, sm=True, freq_print=FREQ_PRINT
                     f"iter: {i+1: 5d}\t value: {v_min: .4e}\t best iter: {iter_min} improve: {improve:.4e}"
                 )
 
-        # stop if convergence condition is satisfied
-        if v_min < STOP - 1.0 or (len(log_min) > STAY and v_min - log_min[-STAY] > abs(EPSILON_r * v_min)):
+        # stop if the objective is good enough, or if it improved by no more than a relative EPSILON_r over the last STAY iterations
+        if v_min < STOP - 1.0 or (len(log_min) > STAY and log_min[-STAY] - v_min <= abs(EPSILON_r * v_min)):
             break
     ned_best = (float(ned_best[0]), ned_best[1])
     end_time = time.time()  # Record the end time
